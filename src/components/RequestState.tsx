@@ -1,0 +1,1 @@
+export default function RequestState({ loading, error }: { loading: boolean; error: boolean }) { if (loading) return <p role="status" className="py-8">Загрузка товаров…</p>; if (error) return <p role="alert" className="py-8 text-red-700">Не удалось загрузить товары</p>; return null }

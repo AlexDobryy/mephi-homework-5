@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom'
+import type { Product } from '../types'
+export interface ProductCardProps { product: Product; favorite: boolean; onToggle: (id: number) => void }
+export default function ProductCard({ product, favorite, onToggle }: ProductCardProps) { return <article className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><Link className="break-words text-lg font-semibold text-indigo-800" to={`/products/${product.id}`}>{product.title}</Link><p className="break-words text-slate-600">{product.category}</p><p className="text-xl font-bold">{product.price}</p><button aria-pressed={favorite} onClick={() => onToggle(product.id)} className="mt-auto rounded-lg border border-indigo-700 px-3 py-2 text-indigo-800">{favorite ? 'Удалить из избранного' : 'Добавить в избранное'}</button></article> }
